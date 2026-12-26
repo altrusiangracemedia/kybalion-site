@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Kybalion film player</title>
+<style>html, body, #p { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }</style>
+</head>
+<body>
+<div id="p"></div>
+<script>
+/* Relay page for the YouTube player.
+   The iPhone app can't embed YouTube directly (its web view sends no Referer, so YouTube
+   answers "Error 153"). Host this file on any https address you own (Cloudflare R2 or
+   Pages) and put that address in data/config.json as "youtubeEmbedPage". The app loads
+   this page in a frame and talks to it with postMessage:
+     page -> app: {src:"kyb-yt", type:"ready"|"time"|"state", t, state, duration}
+     app -> page: {src:"kyb-app", cmd:"seek"|"play"|"pause", t, play}            */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var id = q.get("v"), start = Math.max(0, Math.floor(Number(q.get("t")) || 0));
+  var player = null;
+  function post(m) { m.src = "kyb-yt"; try { parent.postMessage(m, "*"); } catch (e) {} }
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player("p", {
+      videoId: id,
+      playerVars: { playsinline: 1, rel: 0, start: start, origin: location.origin },
+      events: {
+        onReady: function () { post({ type: "ready", duration: player.getDuration() }); },
+        onStateChange: function (e) { post({ type: "state", state: e.data }); }
+      }
+    });
+    setInterval(function () {
+      if (player && player.getCurrentTime) post({ type: "time", t: player.getCurrentTime() });
+    }, 250);
+  };
+  window.addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (d.src !== "kyb-app" || !player || !player.seekTo) return;
+    if (d.cmd === "seek") { player.seekTo(d.t, true); if (d.play) player.playVideo(); }
+    if (d.cmd === "play") player.playVideo();
+    if (d.cmd === "pause") player.pauseVideo();
+  });
+  var s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
