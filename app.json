@@ -1,3 +1,11 @@
 {
-  "videobook": { "youtube": "https://www.youtube.com/watch?v=Etz2Kgtev5w", "chapters": { "ch00": 0, "ch01": 599 } }
+  "videobook": {
+    "youtube": "https://www.youtube.com/watch?v=Etz2Kgtev5w",
+    "chapters": {
+      "ch00": 0,
+      "ch01": 599
+    }
+  },
+  "status": "ready",
+  "youtube": "https://www.youtube.com/watch?v=Etz2Kgtev5w"
 }
