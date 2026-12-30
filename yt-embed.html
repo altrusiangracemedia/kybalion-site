@@ -25,7 +25,8 @@
   window.onYouTubeIframeAPIReady = function () {
     player = new YT.Player("p", {
       videoId: id,
-      playerVars: { playsinline: 1, rel: 0, start: start, origin: location.origin },
+      host: "https://www.youtube-nocookie.com",   // privacy-enhanced mode
+      playerVars: { playsinline: 1, rel: 0, start: start, autoplay: q.get("play") === "1" ? 1 : 0, origin: location.origin },
       events: {
         onReady: function () { post({ type: "ready", duration: player.getDuration() }); },
         onStateChange: function (e) { post({ type: "state", state: e.data }); }
