@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the app · The Kybalion: Hermetic Wisdom</title>
+<meta name="description" content="The Kybalion narrated by Matthew Schmitz, with read-along text and an 18-part study guide. For iPhone and iPad.">
+<meta property="og:title" content="The Kybalion: Hermetic Wisdom"><meta property="og:description" content="Audiobook, text and study guide for iPhone and iPad.">
+<meta property="og:image" content="https://altrusiangracemedia.github.io/kybalion-site/get/icon.png">
+<link rel="icon" href="icon.png">
+<script>
+/* The QR code in the videos opens this page.
+   AT RELEASE: change LIVE to true. iPhones and iPads then go straight to the App Store.
+   Visitors whose clock is set to a place where the app isn't sold (the EU, mainland China) stay on this page. */
+var LIVE = false, STORE = "https://apps.apple.com/app/id6853753019";
+var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+var NOT_SOLD = /^(Europe\/(Vienna|Brussels|Sofia|Zagreb|Nicosia|Prague|Copenhagen|Tallinn|Helsinki|Mariehamn|Paris|Berlin|Busingen|Athens|Budapest|Dublin|Rome|Riga|Vilnius|Luxembourg|Malta|Amsterdam|Warsaw|Lisbon|Bucharest|Bratislava|Ljubljana|Madrid|Stockholm)|Atlantic\/(Canary|Madeira|Azores)|Africa\/Ceuta|Asia\/(Nicosia|Famagusta|Shanghai|Chongqing|Harbin|Urumqi|Kashgar))$/.test(tz);
+var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (LIVE && IOS && !NOT_SOLD) location.replace(STORE);
+document.documentElement.className = !LIVE ? "soon" : NOT_SOLD ? "nosale" : "live";
+</script>
+<style>
+@font-face{font-family:Cardo;src:url(cardo.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 24px;background:radial-gradient(ellipse 90% 60% at 50% 0,#2d2438,#171320 60%,#0b0a10) fixed #0b0a10;color:#e9e2d2;font:18px/1.55 Georgia,serif;text-align:center}
+main{max-width:460px}
+img{width:132px;height:132px;border-radius:30px;border:1px solid #80693c}
+h1{font:400 38px/1.15 Cardo,Georgia,serif;color:#f1d9a0;margin:26px 0 12px}
+p{margin:0 0 16px}.by{color:#a79f90;font-size:16px}
+.btn{display:inline-block;margin:14px 0 6px;padding:14px 28px;border-radius:99px;background:#d3ab62;color:#1b1408;font-weight:bold;text-decoration:none}
+.also{margin-top:30px;padding-top:22px;border-top:1px solid #3d3549;font-size:17px}
+.also a{color:#e2bf7c}
+.if{display:none}.soon .if.s,.live .if.l,.nosale .if.n{display:block}
+</style></head><body><main>
+<img src="icon.png" alt="">
+<h1>The Kybalion: Hermetic Wisdom</h1>
+<p>The complete book, read to you with the text lighting up sentence by sentence, and an <span style="white-space:nowrap">18-part</span> narrated study guide.</p>
+<p class="by">Read by Matthew Schmitz · Altrusian Grace Media</p>
+<p class="if s"><b>Coming soon to iPhone and iPad.</b></p>
+<p class="if l"><a class="btn" href="https://apps.apple.com/app/id6853753019">Get it on the App Store</a><br>For iPhone and iPad.</p>
+<p class="if n"><b>For iPhone and iPad.</b> The app isn't sold in your country yet.</p>
+<noscript><p><b>For iPhone and iPad.</b></p></noscript>
+<div class="also">Listen now: <a href="https://www.youtube.com/channel/UCMzRTOugvDLwhSwJdoSWBZA">YouTube</a>, <a href="https://podcasts.apple.com/us/podcast/the-altrusian-grace-media-podcast/id1639435518">Apple Podcasts</a> or <a href="https://open.spotify.com/show/5Vc6Y7i6KtxWjwQ1EjXUep">Spotify</a><br>More at <a href="https://altrusiangrace.com">altrusiangrace.com</a></div>
+</main></body></html>
