@@ -1,9 +1,23 @@
 {
   "videobook": {
-    "youtube": "https://www.youtube.com/watch?v=Etz2Kgtev5w",
+    "youtube": "https://www.youtube.com/watch?v=tdyKILUkilU",
     "chapters": {
-      "ch00": 0,
-      "ch01": 599
+      "ch00": 18,
+      "ch01": 465,
+      "ch02": 1065,
+      "ch03": 2149,
+      "ch04": 2649,
+      "ch05": 3411,
+      "ch06": 4177,
+      "ch07": 5269,
+      "ch08": 6267,
+      "ch09": 7675,
+      "ch10": 8368,
+      "ch11": 8992,
+      "ch12": 9752,
+      "ch13": 10501,
+      "ch14": 11111,
+      "ch15": 12261
     }
   },
   "status": "ready",
